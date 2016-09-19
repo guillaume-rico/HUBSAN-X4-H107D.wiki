@@ -19,7 +19,19 @@ Démonter les 4 vis présent sur la face arrière de la télécommande :
 Faire glisser un tournevis plat pour séparer les deux parties de la coque :
 
 ![alt text](img/mod-antenne-TX/2_ouverture.jpg "Ouverture télécommande")
+![img/mod-antenne-TX/2_ouverture.jpg](img/mod-antenne-TX/2_ouverture.jpg)
 
+L'objectif est de retirer la zone iniquer ci-dessous :
+
+![alt text](img/mod-antenne-TX/3_zone_a_enlever.jpg "Ouverture télécommande")
+
+Pour réaliser l'opération, il faut déclipser le support de pile. Il est maintenu par trois clips. A l'aide d'un tournevis, il faut le déclipser au endroits suivants  :
+
+![alt text](img/mod-antenne-TX/4_clip_1.jpg "Ouverture télécommande")
+![alt text](img/mod-antenne-TX/5_clip_2.jpg "Ouverture télécommande")
+![alt text](img/mod-antenne-TX/6_clip_3.jpg "Ouverture télécommande")
+![alt text](img/mod-antenne-TX/7_alimentation.jpg "Ouverture télécommande")
+![alt text](img/mod-antenne-TX/8_alimentaion.jpg "Ouverture télécommande")
 
 ## Émetteur : Ajout d'une antenne ##
 
