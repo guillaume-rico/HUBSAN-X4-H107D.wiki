@@ -11,30 +11,57 @@ L'objectif est de remplacer l'antenne de recpetion de la vidéo par une antenne 
  * Un fer a souder
  * Un peu d'étain
 
+Exemple de câble coaxial avec connecteur RP-SMA :
+
+![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/connecteur_RP-SMA.jpg "Démontage arrière")
+[Sur amazon](https://www.amazon.fr/gp/product/B005UWD0EG/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
+ 
+
+ 
 ## Etapes ##
 
 Démonter la télécommande :
 
 ![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/1_demontage_arriere.jpg "Démontage arrière")
 
+Couper puis dénuder le cable coaxial :
 
+![Denude cable](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/2_denudee.jpg "Denude cable")
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/2_denudee.jpg "Démontage arrière")
+Séparer la masse du fil intérieur :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/2_separation_masse.jpg "Démontage arrière")
+![Séparation masse](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/2_separation_masse.jpg "Séparation masse")
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/3_masse_groupee.jpg "Démontage arrière")
+Regrouper tous les brins de la masse pour faire un seul cable :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/4_etammee.jpg "Démontage arrière")
+![Regroupement masse](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/3_masse_groupee.jpg "Regroupement masse")
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/5_emplacement_antenne.jpg "Démontage arrière")
+Etammer les deux brins :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/6_antenne_retiree.jpg "Démontage arrière")
+![Etammage brins](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/4_etammee.jpg "Etammage brins")
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/7_soudure_anetnne.jpg "Démontage arrière")
+L'antenne 5.4GHz est actuellement soudée à l'emplacement suivant :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/8_percage.jpg "Démontage arrière")
+![Soudure actuelle de l'antenne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/5_emplacement_antenne.jpg "Soudure actuelle de l'antenne")
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/9_RPSMA.jpg "Démontage arrière")
+La tresse de masse est soudée sur le capot métallique et le cable intérieur est soudé sur une demi-via.
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/10_fini.jpg "Démontage arrière")
+Dessouder les deux éléments :
+
+![Sans l'anetnne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/6_antenne_retiree.jpg "Sans l'antenne")
+
+Souder à la place les câbles du coax : 
+
+![Soudure coax](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/7_soudure_anetnne.jpg "Soudure coax")
+
+Percer un trou au diametre 6.5mm :
+
+![Percage](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/8_percage.jpg "Percage")
+
+Glisser le connecteur RP-SMA dans le trou :
+
+![Mise en place connecteur RP-SMA](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/9_RPSMA.jpg "Mise en place connecteur RP-SMA")
+
+Puis serrer le contre écrou :
+
+![Serrage contre-écrou](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/10_fini.jpg "Serrage contre-écrou")
