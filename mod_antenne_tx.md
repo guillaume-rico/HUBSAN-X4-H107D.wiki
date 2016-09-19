@@ -3,6 +3,10 @@
 
 L'objectif est de remplacer l'antenne de recpetion de la vidéo par une antenne de meilleure gain.
 
+ette modification permet d'utiliser des antennes extérieurs :
+
+!Télécommande avec antenne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/avec_antenne.jpg "Télécommande avec antenne")
+
 ## Materiel ##
  * Un cable coaxial avec un connecteur RP-SMA
  * Une antenne 5.4GHz
@@ -13,16 +17,14 @@ L'objectif est de remplacer l'antenne de recpetion de la vidéo par une antenne 
 
 Exemple de câble coaxial avec connecteur RP-SMA :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/connecteur_RP-SMA.jpg "Démontage arrière")
+![Cable coax RP SMA](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/connecteur_RP-SMA.jpg "Cable coax RP SMA")
 [Sur amazon](https://www.amazon.fr/gp/product/B005UWD0EG/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
- 
 
- 
 ## Etapes ##
 
 Démonter la télécommande :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/1_demontage_arriere.jpg "Démontage arrière")
+![Démontage arrière](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/1_demontage_arriere.jpg "Démontage arrière")
 
 Couper puis dénuder le cable coaxial :
 

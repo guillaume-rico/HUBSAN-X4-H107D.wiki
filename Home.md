@@ -16,13 +16,12 @@ Vous retrouverez dans ce WiKi différentes informations concernenant ce quad-toy
 
 # Drone #
 
-# Doc #
+  * Télécommande
+  
+    * [Branchement de lunette](branchement_lunettes)
+    * [Calibration Gyroscope](calibration_gyroscope)
+    
 
-https://www.helicomicro.com/calibrage-du-hubsan-x4/
-
-- Manette des gaz en bas à droite
-- Bouger le joystick droit de gauche à droite plusiers fois
-- Les LEDs doivent clignotter
 
 # Liens #
 
