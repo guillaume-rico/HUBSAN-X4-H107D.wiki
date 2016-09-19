@@ -1,51 +1,40 @@
-Welcome to the HUBSAN-X4-H107D wiki!
 
-# Mods #
+# Drone changement de l'emplacement de l'antenne #
 
-## Émetteur : Ajout d'une batterie ##
+L'objectif est de chnager l'emplacement de l'anetnne pour améliorer la portée.
 
-L'objectif est de remplacer le logement qui contient des piles par une batterie.
+Basée sur la vidéo suivante : [https://www.youtube.com/watch?v=jN68hbcbjYg]
 
-L'emplacement permet de monter une batterie avec les dimensions maximales suivantes :
+## Materiel ##
 
-  * Longueur : 10.5cm
-  * Largeur : 3cm
-  * Profondeur : 2cm
+  * Deux colliers rislan
+  * Une pince coupante
 
-Démonter les 4 vis présent sur la face arrière de la télécommande :
+![Materiel](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/materiel.jpg "Materiel nécéssaire")
+  
+## Etapes ##
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/1_demontage_arriere.jpg "Démontage arrière")
+Couper les deux bouts de plastique qui retiennent l'antenne :
 
-Faire glisser un tournevis plat pour séparer les deux parties de la coque :
+![Découpe plastique 1](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/1_decoupe_plastique_1.jpg "Découpe plastique 1")
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/2_ouverture.jpg "Ouverture télécommande")
-![img/mod-antenne-TX/2_ouverture.jpg](img/mod-antenne-TX/2_ouverture.jpg)
+![Découpe plastique 2](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/2_decoupe_plastique_2.jpg "Découpe plastique 2")
 
-L'objectif est de retirer la zone indiquer ci-dessous :
+Sortir l'antenne :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/3_zone_a_enlever.jpg "Ouverture télécommande")
+![Sortie antenne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/3_sortie_antenne.jpg "Sortie antenne")
 
-Pour réaliser l'opération, il faut dé-clipser le support de pile. Il est maintenu par trois clips. A l'aide d'un tournevis, il faut le dé-clipser au endroits suivants  :
+Fixer un collier sur la partie centrale :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/4_clip_1.jpg "Ouverture télécommande")
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/5_clip_2.jpg "Ouverture télécommande")
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/6_clip_3.jpg "Ouverture télécommande")
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/7_alimentation.jpg "Ouverture télécommande")
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/8_alimentaion.jpg "Ouverture télécommande")
+![Colier central](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/4_colier_central.jpg "Colier central")
 
-## Émetteur : Ajout d'une antenne ##
+Fixer l'antenne sur ce colier avec le deuxième colier :
 
-## Drone : Changement de l’emplacement de l'antenne ##
+![Fixation antenne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/5_fixation_antenne.jpg "Fixation antenne")
 
-# Doc #
+Couper ce qui depasse et c'est fini  :
 
-https://www.helicomicro.com/calibrage-du-hubsan-x4/
+![coupe colier](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-RX/6_coupe_colier.jpg "coupe colier")
 
-- Manette des gaz en bas à droite
-- Bouger le joystick droit de gauche à droite plusiers fois
-- Les LEDs doivent clignotter
 
-# Liens #
-
-https://github.com/lgeek/h107_rev
 

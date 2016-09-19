@@ -16,7 +16,6 @@ Vous retrouverez dans ce WiKi différentes informations concernenant ce quad-toy
 
 # Drone #
 
-
 # Doc #
 
 https://www.helicomicro.com/calibrage-du-hubsan-x4/

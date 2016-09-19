@@ -18,11 +18,11 @@ L'emplacement permet de monter une batterie avec les dimensions maximales suivan
   
 Démonter les 4 vis présent sur la face arrière de la télécommande :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/1_demontage_arriere.jpg "Démontage arrière")
+![Démontage arrière](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/1_demontage_arriere.jpg "Démontage arrière")
 
 Faire glisser un tournevis plat pour séparer les deux parties de la coque :
 
-![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/2_ouverture.jpg "Ouverture télécommande")
+![Ouverture télécommande](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/2_ouverture.jpg "Ouverture télécommande")
 
 L'objectif est de retirer la zone indiquer ci-dessous :
 
