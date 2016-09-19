@@ -11,6 +11,5 @@
 2. Drone
 
   * Télécommande
-  
     * [Branchement de lunette](branchement_lunettes)
     * [Calibration Gyroscope](calibration_gyroscope)
