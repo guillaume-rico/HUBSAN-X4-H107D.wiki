@@ -1,7 +1,7 @@
 Welcome to the HUBSAN-X4-H107D wiki!
 
 # Mods #
-![dfg](img/mod-antenne-TX/2_ouverture.jpg)
+![dfg](/img/mod-antenne-TX/2_ouverture.jpg)
 ## Émetteur : Ajout d'une batterie ##
 
 L'objectif est de remplacer le logement qui contient des piles par une batterie.
