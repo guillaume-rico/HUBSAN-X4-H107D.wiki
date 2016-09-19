@@ -5,7 +5,6 @@
     * Télécommande
 
         * [Ajout d'une batterie](mod_batterie)
-
         * [Ajout d'une antenne](mod_antenne_tx)
 
     * Drone
