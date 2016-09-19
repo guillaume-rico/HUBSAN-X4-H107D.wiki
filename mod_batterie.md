@@ -9,6 +9,13 @@ L'emplacement permet de monter une batterie avec les dimensions maximales suivan
   * Largeur : 3cm
   * Profondeur : 2cm
 
+## Materiel ##
+ * Un fer a souder
+ * Un peu d'étain
+ * Une pince coupante
+ 
+## Etapes ##
+  
 Démonter les 4 vis présent sur la face arrière de la télécommande :
 
 ![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/1_demontage_arriere.jpg "Démontage arrière")
