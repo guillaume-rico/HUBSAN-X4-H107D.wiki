@@ -14,11 +14,11 @@ L'emplacement permet de monter une batterie avec les dimensions maximales suivan
 
 Démonter les 4 vis présent sur la face arrière de la télécommande :
 
-![alt text](https://github.com/guillaume-rico/HUBSAN-X4-H107D.wiki/img/mod-antenne-TX/1_demontage_arriere.jpg "Démontage arrière")
+![alt text](img/mod-antenne-TX/1_demontage_arriere.jpg "Démontage arrière")
 
 Faire glisser un tournevis plat pour séparer les deux parties de la coque :
 
-![alt text](https://github.com/guillaume-rico/HUBSAN-X4-H107D.wiki.git/img/mod-antenne-TX/2_ouverture.jpg "Ouverture télécommande")
+![alt text](img/mod-antenne-TX/2_ouverture.jpg "Ouverture télécommande")
 
 
 ## Émetteur : Ajout d'une antenne ##
