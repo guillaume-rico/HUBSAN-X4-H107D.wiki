@@ -7,10 +7,7 @@
     * Drone
         * [Changement emplacement de l'antenne](mod_antenne_rx)
         * [Changement de la lentille](mod_lens)
-
 2. Drone
-
   * Télécommande
-  
     * [Branchement de lunette](branchement_lunettes)
     * [Calibration Gyroscope](calibration_gyroscope)
