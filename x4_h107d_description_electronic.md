@@ -43,11 +43,11 @@ Le 3V est créé grâce au composant XC6206 : https://github.com/guillaume-rico/
 Il est marqué 65ZX, donc génère une tension de 3.0V. Courant max de sortie 200mA.
 
 
-# Microcontrolleur 
+# Microcontrôleur 
 
-Le microcontroleur est un MINI54ZAN (Cortex M0).
+Le microcontrôleur est un MINI54ZAN (Cortex M0).
 
-Le cablage semble être le suivant :
+Le câblage semble être le suivant :
 
 Attention : Je ne comprend pas pourquoi R13 est présente.
 
@@ -60,7 +60,7 @@ Description des pins :
 | Numéro | Utilisation H107D |
 | --- | --- |
 | 1 | Lecture de la tension de la batterie |
-| 2 | RESET : Pin de Reset du microntroleur : Connecté au PAD noté R en dessous de la carte |
+| 2 | RESET : Pin de Reset du microcontrôleur : Connecté au PAD noté R en dessous de la carte |
 | 3 | LED1- &  LED3-|
 | 4 | Non utilisée |
 | 5 | Non utilisée |
@@ -73,12 +73,12 @@ Description des pins :
 | 12 | Vss |
 | 13 | LED5+ |
 | 14 | PWM Moteur avant gauche |
-| 15 | PWM Moteur arriere gauche |
-| 16 | PWM Moteur arriere droite |
+| 15 | PWM Moteur arrière gauche |
+| 16 | PWM Moteur arrière droite |
 | 17 | PWM Moteur avant droite |
 | 18 | LED6+ |
-| 19 | CAMERA S2 SPI : CLK & SWDCLK : Pin de programmation cu chip notée C en dessous de la carte |
-| 20 | CAMERA S1 SPI : /CS & SWDIO : Pin de programmation cu chip notée D en dessous de la carte |
+| 19 | CAMERA S2 SPI : CLK & SWDCLK : Pin de programmation du chip notée C en dessous de la carte |
+| 20 | CAMERA S1 SPI : /CS & SWDIO : Pin de programmation du chip notée D en dessous de la carte |
 | 21 | Non utilisée |
 | 22 | Non utilisée |
 | 23 | CAMERA S0 SPI : MOSI |
