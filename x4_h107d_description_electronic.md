@@ -47,6 +47,8 @@ Il est marqué 65ZX, donc génère une tension de 3.0V. Courant max de sortie 20
 
 Le microcontroleur est un MINI54ZAN (Cortex M0).
 
+Datasheet : https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MINI54ZAN.pdf
+
 Le cablage semble être le suivant :
 
 Attention : Je ne comprend pas pourquoi R13 est présente.
@@ -91,3 +93,36 @@ Description des pins :
 | 30 | A7105 : SDIO |
 | 31 | A7105 : SCK |
 | 32 | A7105 : SCS |
+
+# Communication A7105
+
+Datasheet :  https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/A7105.pdf
+
+![H107D A7105](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_A7105.png "H107D A7105")
+
+# Accélérometre 3 Axes MC3213
+
+La vraie question est : pourquoi mettre un deuxieme chip avec des Gyroscopes ? Le MPU-6050 incorpore déjà 3 accéléromètres.  
+En regardant l'historique d'Hubsan ils implémentaient le MPU-3050 avant. Celui ne comporte que 3 Gyroscope. Le MPU3050est devenu obsolete et ils ont simplment changé de chip en gardant le même code. Ce n'est qu'une hypothese bien sur.
+
+Datasheet : https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MC3213.pdf
+
+![H107D Gyro](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_mc3213.png "H107D Gyro")
+
+# Accélérometre 3 Axes + Gyroscope 3 Axes : MPU-6050
+
+Datasheet : https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MPU6050.pdf
+
+![H107D MPU-6050](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_MPU-6050.png "H107D MPU-6050")
+
+# Moteurs 
+
+Datasheet MOSFET (Pas forcement exactement le même...) : https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MOSFET_122T.pdf
+
+![H107D Motors](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_motor.png "H107D Motors")
+
+# LED
+
+Ils ont choisit de ne pas monter toutes les leds dans le même sens par rapport au MINI 54 !
+
+![H107D Led](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_led.png "H107D Led")
