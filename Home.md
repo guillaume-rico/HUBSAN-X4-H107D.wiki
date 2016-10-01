@@ -19,6 +19,7 @@ Vous retrouverez dans ce WiKi différentes informations concernenant ce quad-toy
   * X4 H107D
 
     * [Description du H107D](x4_h107d_description)
+        * [Analyse détaillée de la carte](x4_h107d_description_electronic)
 
   * Télécommande
   

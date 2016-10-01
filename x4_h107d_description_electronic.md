@@ -11,6 +11,25 @@ Les principaux composants :
 | IC4 | XC6206 | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/XC6206.pdf |
 | IC5 | MC3213 | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MC3213.pdf |
 
+Une vue de dessus :
+
+![H107D electronic board top View](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/electronic_board_top.jpg "H107D electronic board top View")
+
+Une vue de dessous :
+
+![H107D electronic board bottom View](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/electronic_board_bottom.jpg "H107D electronic board bottom View")
+
+La même chose mais modélisé :
+
+![H107D 3D View](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_3D_View.png "H107D 3D View")
+
+![H107D PDF board](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_pdf.png "H107D PDF board")
+
+![H107D board layer bottom](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_layer_bottom.png "H107D board layer bottom")
+
+![H107D board layer top](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_layer_top.png "H107D board layer top")
+
+
 # Alimentation électrique et connectique
 
 ![H107D Power Supply](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_power_supply.png "H107D Power Supply")
@@ -72,12 +91,3 @@ Description des pins :
 | 30 | A7105 : SDIO |
 | 31 | A7105 : SCK |
 | 32 | A7105 : SCS |
-
-![H107D 3D View](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_3D_View.png "H107D 3D View")
-
-![H107D PDF board](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_pdf.png "H107D PDF board")
-
-![H107D board layer bottom](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_layer_bottom.png "H107D board layer bottom")
-
-![H107D board layer top](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/board_layer_top.png "H107D board layer top")
-
