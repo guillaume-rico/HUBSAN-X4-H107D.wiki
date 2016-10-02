@@ -20,6 +20,8 @@ Vous retrouverez dans ce WiKi différentes informations concernenant ce quad-toy
 
     * [Description du H107D](x4_h107d_description)
         * [Analyse détaillée de la carte](x4_h107d_description_electronic)
+        * [Communication Caméra](x4_h107d_description_camera)
+        * [Communication A7105](x4_h107d_description_A7105)
 
   * Télécommande
   

@@ -1,15 +1,8 @@
 
 # Description générale
 
-Les principaux composants :
+Le reverse a été réalisé en utilisant mes observations et en comparant aux anciens modeles ( lien https://github.com/lgeek/h107_rev ).
 
-| Repère | Nom commercial | Datasheet Lien |
-| --- | --- | --- |
-| IC1 | MINI54ZAN | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MINI54ZAN.pdf |
-| IC2 | A7105 | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/A7105.pdf |
-| IC3 | MPU-6050 | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MPU6050.pdf |
-| IC4 | XC6206 | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/XC6206.pdf |
-| IC5 | MC3213 | https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MC3213.pdf |
 
 Une vue de dessus :
 
