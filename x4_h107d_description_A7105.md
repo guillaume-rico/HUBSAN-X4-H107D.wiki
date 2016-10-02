@@ -232,11 +232,18 @@ Handshake 1 :
         * On prépare l'envoi le paquet construit
         * On change de fréquence en utilisant la fréquence définie dans le premier paquet
         * On envoi le paquet
-    
+    * Sauvegarde l'ID 
 
-| Index | Commande | registre | data | commentaire |
-| --- | --- | --- | --- | --- |
-| 3 | Strobe | A7105_STANDBY 0xA0 | NA | On passe en stand by. |
+Handshake 2 :
 
+Un échange de paquet : 1 envoyé par la télécommande et un envoyé par le quad 
+
+A ce moment là la télécommande met à jour sa puissance. Il faut peut être faire la même chose dans le drone.
+
+Handshake 3 :
+
+Echange de paquet entre le quad et la télécommande : 19 paquets en tout 
+
+Finalisation : on active le CRC
 
 # Flight controll data
