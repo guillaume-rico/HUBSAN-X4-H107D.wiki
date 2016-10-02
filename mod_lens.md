@@ -1,7 +1,16 @@
 
-# Changement de la lentille #
+# Changement de la lentille
 
 Je n'ai pas encore réalisé cette modification mais l'objectif est d'avoir un angle de vision plus important.
+
+Mon collegue a acheté et réalisé la modification suivante :
+
+https://www.helicomicro.com/x4-fpv-grand-angle-pour-rien/
+
+L'angle de vision est vraiement plus confortable mais le système de fixation (scotch) ne tient pas très bien pour l'instant.
+
+
+# Autres liens
 
 Quelques exemples trouvés sur le Web :
 
