@@ -41,5 +41,6 @@ Les modifications qui devraient être faite pour être plus propre
 Les trucs a creuser :
  * Durant la phase de calibration de l'IF filter bank, le code change le mode du A7105 en STANDBY alors que ça devrait être PLL. Chnager le code pour vérifier que ça fonctionne.
  * A quoi sert la pin de liaison CKO entre le MINI54 et le A7105. L'initialisation varie en fonction des codes que j'ai trouvé
- * Inistailisation : handset positionne A7105_13_PLL_V à 0x00. Dans la doc c'est proposé 0x02. Dans le commentaire de Jim'Hung : Autofrequency Compensation
+ * Initialisation : handset positionne A7105_13_PLL_V à 0x00. Dans la doc c'est proposé 0x02. Dans le commentaire de Jim'Hung : Autofrequency Compensation
+ * Comment est réaliser la calibration dnas bradwii
  

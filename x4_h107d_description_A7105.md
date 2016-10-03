@@ -365,7 +365,9 @@ Format des trames :
 
 Schéma du Discovery :
 
-![H107 Discovery](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/A7105_discovery.png.png "H107 Discovery")
+![H107 Discovery](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/A7105_discovery.png "H107 Discovery")
+
+
  * While 1 
     * Strobe STAND_BY
     * Changement de channel pour la réception (dans l'ordre 0x14, 0x1E, 0x28, 0x32, 0x3C, 0x46, 0x50, 0x5A, 0x64, 0x6E, 0x78, 0x82)
@@ -380,7 +382,7 @@ Schéma du Discovery :
 
 Schéma du handshake 1 :
 
-![H107 Handshake 1](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/A7105_Handshake_1.png "H107 Handshake 1")
+![H107 Handshake 1](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/A7105_Handshake_1.png "H107 Handshake 1")
     
  * While 1 
     * On construit un nouveau paquet a envoyer :
@@ -403,11 +405,15 @@ Schéma du handshake 1 :
 
 ## Handshake 2 :
 
+![H107 Handshake 2](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/A7105_Handshake_2.png "H107 Handshake 2")
+
 Un échange de paquet : 1 envoyé par la télécommande et un envoyé par le quad 
 
 A ce moment là la télécommande met à jour sa puissance. Il faut peut être faire la même chose dans le drone.
 
 ## Handshake 3 :
+
+![H107 Handshake 3](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/A7105_Handshake_3.png "H107 Handshake 3")
 
 Echange de paquet entre le quad et la télécommande : 19 paquets en tout 
 
