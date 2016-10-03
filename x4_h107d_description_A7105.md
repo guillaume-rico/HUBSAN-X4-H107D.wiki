@@ -29,12 +29,6 @@ http://www.deviationtx.com/media/kunena/attachments/1240/dump.txt
 
 On commence par reseter le chip et lui envoyer un numéro d'identification.
 
-Selon la doc, il est nécéssaire de réaliser 3 opérations au démarrage :
-1. VCO Current Calibration (Standby or PLL mode) is used to find adequate VCO current.
-2. VCO Bank Calibration (PLL mode) is used to select best VCO frequency bank for the calibrated frequency.
-3. IF Filter Bank Calibration (Standby or PLL mode) is used to calibrate IF filter bandwidth and center frequency.
-
-
 Ils donnent ensuite les procédure pour chacune des commandes a réaliser.
 
 ## Reset et adresse
@@ -89,7 +83,7 @@ Dans le reverse de Jim'Ung , le chip renvoi tous les registres mêmes ceux non m
 | - | Write Reg | A7105_23_IF_CALIB_II | 0x00 | Read only ! |
 | - | Write Reg | A7105_24_VCO_CURCAL | 0x00 | Auto calibration de VCO current . Recommandé pas clair dans la doc.. Peut être 0x03 |
 | - | Write Reg | A7105_25_VCO_SBCAL_I | 0x00 | Voir le registre d'avant |
-| - | Write Reg | A7105_26_VCO_SBCAL_II | 0x3B | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_26_VCO_SBCAL_II | 0x3B | Valeur au Reset, ne pas renvoyer VTH [2:0] = [111], VTL[2:0] = [011] |
 | - | Write Reg | A7105_27_BATTERY_DET | 0x00 | Batterie detect désactivé |
 | - | Write Reg | A7105_28_TX_TEST | 0x17 | Valeur au Reset, ne pas renvoyer. TBG 7 , PAC 2 , TXCS 0 : Tx output 0.1dBm |
 | 12 | Write Reg | A7105_29_RX_DEM_TEST_I | 0x47 | (Handset : idem) En accord avec le data rate. DCM 0b10 - MLP 0b00 (Shall be !) - SLF 0b111 (Shall be !) |
@@ -210,7 +204,14 @@ PMD [1:0] --> 0b11 :
 Preamble pattern detection length.
 [00]: 0bit. [01]: 4bits. [10]: 8bits. [11]: 16bits.
 
-## IF Filter Bank Calibration procedure
+## Calibration
+
+Selon la doc, il est nécéssaire de réaliser 3 opérations au démarrage :
+ 1. VCO Current Calibration (Standby or PLL mode) is used to find adequate VCO current.
+ 2. VCO Bank Calibration (PLL mode) is used to select best VCO frequency bank for the calibrated frequency.
+ 3. IF Filter Bank Calibration (Standby or PLL mode) is used to calibrate IF filter bandwidth and center frequency.
+
+### IF Filter Bank Calibration procedure
 
 La procédure dans la documentation (page 63) est la suivante
 
@@ -258,7 +259,7 @@ Le reste des trames envoyés dans le code de bradwii n'est pas vraiment comprehe
 | 19 | Strobe | A7105_STANDBY 0xA0 | NA | |
 
 
-## VCO Bank Calibration procedure
+### VCO Bank Calibration procedure
 
 1. Initialize all control registers (refer to A7105 reference code).
 2. Set MVBS= 0 for auto calibration.
@@ -270,6 +271,8 @@ voltage is VTH [2:0] = [111], VTL[2:0] = [011].
 6. VBC is auto clear after calibration done.
 7. User can read calibration flag (VBCF, 25h) to check pass or fail.
 8. User can read VB [2:0] (25h) to get the auto calibration value.
+
+Le step 4.1 est déjà fait lors de l'initialisation.
 
 Réalisé par Bradwii :
 
@@ -296,7 +299,7 @@ En théorie :
 | 5 | Read Reg | A7105_02_CALC | NA | Vérification de VBC |
 | 5 | Read Reg | A7105_25_VCO_SBCAL_I | NA | Vérification de VBCF |
 
-## VCO Current Calibration procedure
+### VCO Current Calibration procedure
 
 Dans la télécommnade, ils ne réalisent pas cette opération.
 Dans l'initialisation des registres, il positionne le chip en AUTO.
@@ -315,11 +318,50 @@ Alors que cette procédure permet de réaliser une pseudo calibration manuelle.
 
 # Binding 
 
-Pour cette partie, j'utilise uniquement le code de Bradwii. 
+Pour cette partie, j'utilise uniquement le code de Bradwii. Et la spec fournit par Jim'Hung .
 
 En résumé la procédure est la suivante :
 
-Discovery Packet
+ 1. Level 1 - Discovery
+ 2. Level 2 - Handshake 1
+ 3. Level 3 - Session ID
+ 4. Level 4 - Handshake 2
+ 5. Level 5 - Tx/Rx Power
+ 6. Level 6 - Handshake 3
+ 7. Level 7 - Finalisation
+
+## Discovery Packet
+
+Format des trames :
+
+<table>
+  <tr>
+    <td>Octet</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+  </tr>
+  <tr>
+    <td>Handshake State. Discovery Packets start at \x01</td>
+    <td>The selected channel ID</td>
+    <td colspan="4">Random 4-byte session ID</td>
+    <td colspan="9">NULL - unused</td>
+    <td>CHECKSUM</td>
+  </tr>
+</table>
+
 
     * While 1 
         * Strobe STAND_BY
@@ -331,7 +373,7 @@ Discovery Packet
                     * Si le premier octet est 0x01 alors, on a recu une trame et on quitte la boucle
     * On enregistre le numéro du channel (deuxième octet)
 
-Handshake 1 : 
+## Handshake 1 : 
     
     * While 1 
         * On construit un nouveau paquet a envoyer :
@@ -352,16 +394,18 @@ Handshake 1 :
         * On envoi le paquet
     * Sauvegarde l'ID 
 
-Handshake 2 :
+## Handshake 2 :
 
 Un échange de paquet : 1 envoyé par la télécommande et un envoyé par le quad 
 
 A ce moment là la télécommande met à jour sa puissance. Il faut peut être faire la même chose dans le drone.
 
-Handshake 3 :
+## Handshake 3 :
 
 Echange de paquet entre le quad et la télécommande : 19 paquets en tout 
 
-Finalisation : on active le CRC
+## Finalisation : 
+
+on active le CRC
 
 # Flight controll data
