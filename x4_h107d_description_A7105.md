@@ -405,6 +405,37 @@ Schéma du handshake 1 :
 
 ## Handshake 2 :
 
+<table>
+  <tr>
+    <td>Octet</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+  </tr>
+  <tr>
+    <td>Signification</td>
+    <td>Handshake State. Discovery Packets start at \x01</td>
+    <td>Selected channel ID</td>
+    <td colspan="4">Random 4-byte session ID</td>
+    <td>Always \x03 in testing Jim'Hung</td>
+    <td>Always \x07 in testing Jim'Hung</td>
+    <td colspan="7">NULL - unused</td>
+    <td>CHECKSUM</td>
+  </tr>
+</table>
+
 ![H107 Handshake 2](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/A7105_Handshake_2.png "H107 Handshake 2")
 
 Un échange de paquet : 1 envoyé par la télécommande et un envoyé par le quad 
@@ -412,6 +443,71 @@ Un échange de paquet : 1 envoyé par la télécommande et un envoyé par le qua
 A ce moment là la télécommande met à jour sa puissance. Il faut peut être faire la même chose dans le drone.
 
 ## Handshake 3 :
+
+Handset trame  :
+
+<table>
+  <tr>
+    <td>Octet</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+  </tr>
+  <tr>
+    <td>Signification</td>
+    <td>\x09</td>
+    <td>Selected channel ID</td>
+    <td>Incrementing binding state (starting at \x00)</td>
+    <td colspan="3">Last 3 bytes of Random Session ID.</td>
+    <td colspan="9">NULL - unused</td>
+    <td>CHECKSUM</td>
+  </tr>
+</table>
+
+Quadcopter trame :
+
+<table>
+  <tr>
+    <td>Octet</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+  </tr>
+  <tr>
+    <td>Signification</td>
+    <td>\x0A</td>
+    <td>Incrementing binding state (starting at \x01).</td>
+    <td colspan="4">Random 4-byte session ID</td>
+    <td>Always \x03 in testing Jim'Hung</td>
+    <td>Always \x07 in testing Jim'Hung</td>
+    <td colspan="7">NULL - unused</td>
+    <td>CHECKSUM</td>
+  </tr>
+</table>
 
 ![H107 Handshake 3](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/A7105_Handshake_3.png "H107 Handshake 3")
 
@@ -422,3 +518,42 @@ Echange de paquet entre le quad et la télécommande : 19 paquets en tout
 on active le CRC
 
 # Flight controll data
+
+Pour le H107 :
+
+<table>
+  <tr>
+    <td>Octet</td>
+    <td>1</td>
+    <td>2</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+  </tr>
+  <tr>
+    <td>Signification</td>
+    <td>Always set to \x20 for flight control packets.</td>
+    <td>NULL</td>
+    <td>Throttle</td>
+    <td>NULL</td>
+    <td>Yaw</td>
+    <td>NULL</td>
+    <td>Pitch</td>
+    <td>NULL</td>
+    <td>Roll</td>
+    <td>Additional Control Flags</td>
+    <td>Always set to \x19 in testing</td>
+    <td colspan="4">NULL</td>
+    <td>CHECKSUM</td>
+  </tr>
+</table>
