@@ -363,40 +363,43 @@ Format des trames :
   </tr>
 </table>
 
-Schéma du handshake 1 :
+Schéma du Discovery :
 
-![H107 Handshake 1](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/A7105_Handshake_1 "H107 Handshake 1")
-
-    * While 1 
-        * Strobe STAND_BY
-        * Changement de channel pour la réception (dans l'ordre 0x14, 0x1E, 0x28, 0x32, 0x3C, 0x46, 0x50, 0x5A, 0x64, 0x6E, 0x78, 0x82)
-        * Strobe RX
-            * Si on attend depuis plus 8ms à cette fréquence, on passe à la fréquence suivante
-            * Si la machine d'état est en TRX (TRER = 1 du registre A7105_00_MODE), on passe à la fréquence suivante (Ce n'est normallement pas possible...)
-                * Sinon, on lit le registre de reception
-                    * Si le premier octet est 0x01 alors, on a recu une trame et on quitte la boucle
-    * On enregistre le numéro du channel (deuxième octet)
+![H107 Discovery](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/A7105_discovery.png.png "H107 Discovery")
+ * While 1 
+    * Strobe STAND_BY
+    * Changement de channel pour la réception (dans l'ordre 0x14, 0x1E, 0x28, 0x32, 0x3C, 0x46, 0x50, 0x5A, 0x64, 0x6E, 0x78, 0x82)
+    * Strobe RX
+        * Si on attend depuis plus 8ms à cette fréquence, on passe à la fréquence suivante
+        * Si la machine d'état est en TRX (TRER = 1 du registre A7105_00_MODE), on passe à la fréquence suivante (Ce n'est normallement pas possible...)
+            * Sinon, on lit le registre de reception
+                * Si le premier octet est 0x01 alors, on a recu une trame et on quitte la boucle
+ * On enregistre le numéro du channel (deuxième octet)
 
 ## Handshake 1 : 
+
+Schéma du handshake 1 :
+
+![H107 Handshake 1](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/A7105_Handshake_1.png "H107 Handshake 1")
     
-    * While 1 
-        * On construit un nouveau paquet a envoyer :
-            * Octet 0 : 0x02
-            * Octet 1 : Channel précédement sauvegardé;
-            * Octet 6 : 0x08;
-            * Octet 7 : 0xe4;
-            * Octet 8 : 0xea;	
-            * Octet 9 : 0x9e;
-            * Octet 10 : 0x50;
-            * Octet 15 : Checksum;
-        * On envoi le paquet construit
-        * On lit le registre de reception 
-            * Si le paquet reçu commence par 0x03, on quite la boucle 
-    * On construit ensuite le paquet qui commence par 0x04 
-        * On prépare l'envoi le paquet construit
-        * On change de fréquence en utilisant la fréquence définie dans le premier paquet
-        * On envoi le paquet
-    * Sauvegarde l'ID 
+ * While 1 
+    * On construit un nouveau paquet a envoyer :
+        * Octet 0 : 0x02
+        * Octet 1 : Channel précédement sauvegardé;
+        * Octet 6 : 0x08;
+        * Octet 7 : 0xe4;
+        * Octet 8 : 0xea;	
+        * Octet 9 : 0x9e;
+        * Octet 10 : 0x50;
+        * Octet 15 : Checksum;
+    * On envoi le paquet construit
+    * On lit le registre de reception 
+        * Si le paquet reçu commence par 0x03, on quite la boucle 
+ * On construit ensuite le paquet qui commence par 0x04 
+    * On prépare l'envoi le paquet construit
+    * On change de fréquence en utilisant la fréquence définie dans le premier paquet
+    * On envoi le paquet
+ * Sauvegarde l'ID 
 
 ## Handshake 2 :
 
