@@ -94,6 +94,8 @@ Datasheet :  https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/revers
 
 ![H107D A7105](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_A7105.png "H107D A7105")
 
+Vue l'initiation des regitres (et notamement A7105_0B_GPIO1_PIN1 à 0x01) , la pin GIO1 permet de savoir quand la trame a été envoyée.
+
 # Accélérometre 3 Axes MC3213
 
 La vraie question est : pourquoi mettre un deuxieme chip avec des Gyroscopes ? Le MPU-6050 incorpore déjà 3 accéléromètres.  

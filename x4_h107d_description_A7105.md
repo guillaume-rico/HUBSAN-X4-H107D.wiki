@@ -22,6 +22,9 @@ https://github.com/chpatrick/hubsan
 Le thread rcgroups d'analyse du protocle
 http://www.rcgroups.com/forums/showthread.php?t=1773853     
 
+Un échnage de trames (provient du thread http://www.deviationtx.com/forum/protocol-development/1848-new-hubsan-upgraded-version-on-the-way#12552 ) :
+http://www.deviationtx.com/media/kunena/attachments/1240/dump.txt
+
 # Initialisation
 
 On commence par reseter le chip et lui envoyer un numéro d'identification.
@@ -45,29 +48,140 @@ Ils donnent ensuite les procédure pour chacune des commandes a réaliser.
 
 Dans le code de Bradwii, seuls les registres modifiés par rapport à l'état de reset sont envoyés.
 
-Dans le reverse de Jim'Ung , le chip renvoi tous les registres mêmes ceux non modifiés
+Dans le reverse de Jim'Ung , le chip renvoi tous les registres mêmes ceux non modifiés.
 
 | Index | Commande | registre | data | commentaire |
 | --- | --- | --- | --- | --- |
-| 2 | Write Reg | A7105_01_MODE_CONTROL | 0x63 | 0x40 : Envoi des données par la ligne SDIO - Auto RSSI On - 0x20 Auto IF Filter - Data filter Off - WWSE à 0 - FMT à 0 - 0x02 Fifo activée - 0x01 ADC measurement On |
-| 3 | Write Reg | A7105_03_FIFOI (0x03) | 0x0f | Page 69 : Taille de la FiFo : 16 octets |
-| 4 | Write Reg | A7105_0D_CLOCK | 0x05 | GRC : Don't care - Systeme clock 0x01 (Recommandation datasheet) - CGS 0 - XS 1 |
-| 5 | Write Reg | A7105_0E_DATA_RATE | 0x04 | Data rate : a creuser |
-| 6 | Write Reg | A7105_15_TX_II | 0x2b | PDV : 0b01 (Shall be !) - FD 0x0b 32MHz -> Fdev 186kHz |
-| 7 | Write Reg | A7105_18_RX | 0x62 | RSXM 0b11 (Shall be !) - FC Off - RXDI Non-Inverted - DMG 0 (Shall be !) - BWS 1 (Recommandé) - ULS 0 : Up side band |
-| 8 | Write Reg | A7105_19_RX_GAIN_I | 0x80 | MVGS 1 (Recommandé) - Le reste à 0 (Recommandé) |
-| 9 | Write Reg | A7105_1C_RX_GAIN_IV | 0x0A | Inutilisé mais doit être positionné selon la doc (0x0A) ! |
-| 10 | Write Reg | A7105_1F_CODE_I | 0x07 | Voir plus bas |
-| 11 | Write Reg | A7105_20_CODE_II | 0x17 | Voir plus bas |
-| 12 | Write Reg | A7105_29_RX_DEM_TEST_I | 0x47 | DCM 0b10 - MLP 0b00 (Shall be !) - SLF 0b111 (Shall be !) |
+| 2 | Write Reg | A7105_01_MODE_CONTROL | 0x63 | Voir plus bas |
+| - | Write Reg | A7105_02_CALC | 0x00 | Valeur au Reset, ne pas renvoyer |
+| 3 | Write Reg | A7105_03_FIFOI | 0x0f | Page 69 : Taille de la FiFo : 16 octets |
+| - | Write Reg | A7105_04_FIFOII | 0x40 | Valeur au Reset, ne pas renvoyer (Handset 0xC0) |
+| - | Write Reg | A7105_05_FIFO_DATA | ND | A ne pas envoyer |
+| - | Write Reg | A7105_06_ID_DATA | ND | A ne pas envoyer |
+| - | Write Reg | A7105_07_RC_OSC_I | 0x00 | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_08_RC_OSC_II | 0x00 | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_09_RC_OSC_III | 0x05 | Handset envoi 0x04 ... Il vaut mieux laisser la valeur par défaut |
+| - | Write Reg | A7105_0A_CK0_PIN | - | Handset : 0x00 |
+| - | Write Reg | A7105_0B_GPIO1_PIN1 | 0x01 | Valeur au Reset : WTR (Wait until TX or RX finished) |
+| - | Write Reg | A7105_0C_GPIO2_PIN_II | 0x11 | Pin non utilisée dans le code, ne pas renvoyer |
+| 4 | Write Reg | A7105_0D_CLOCK | 0x05 | Voir plus bas. On peux laisser la valeur par défaut, c'est pareil (Handset 0x05) . |
+| 5 | Write Reg | A7105_0E_DATA_RATE | 0x04 | Data rate : 256kbps |
+| - | Write Reg | A7105_0F_PLL_I | 0x50 | Handset : Sélection d'un channel... |
+| - | Write Reg | A7105_10_PLL_II | 0x9E | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_11_PLL_III | 0x4B | Valeur au Reset, ne pas renvoyer  |
+| - | Write Reg | A7105_12_PLL_IV | 0x00 |  |
+| - | Write Reg | A7105_13_PLL_V | 0x00 | Bizarre, valeur recommandée : 0x02 (page 21) |
+| - | Write Reg | A7105_14_TX_I | 0x16 | Valeur au Reset, ne pas renvoyer |
+| 6 | Write Reg | A7105_15_TX_II | 0x2b | PDV : 0b01 (Shall be !) - FD 0x0b 32MHz -> Fdev 186kHz (Handset : idem) |
+| - | Write Reg | A7105_16_DELAY_I | 0x12 | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_17_DELAY_II | 0x00 | Recommandé 0x40 |
+| 7 | Write Reg | A7105_18_RX | 0x62 | (Handset : idem)  RSXM 0b11 (Shall be !) - FC Off - RXDI Non-Inverted - DMG 0 (Shall be !) - BWS 1 (Recommandé) - ULS 0 : Up side band |
+| 8 | Write Reg | A7105_19_RX_GAIN_I | 0x80 | (Handset : idem) MVGS 1 (Recommandé) - Le reste à 0 (Recommandé) |
+| - | Write Reg | A7105_1A_RX_GAIN_II | 0x80 | Trop louche ! Internal use ! devrait être positioné 0x0A |
+| - | Write Reg | A7105_1B_RX_GAIN_III | 0x00 | Idem : c'est vraiment bizarre...  devrait être positioné 0xB4 |
+| 9 | Write Reg | A7105_1C_RX_GAIN_IV | 0x0A | (Handset : idem) Inutilisé mais doit être positionné selon la doc (0x0A) ! |
+| - | Write Reg | A7105_1D_RSSI_THOLD | 0x32 | On n'utilise pas le threshold |
+| - | Write Reg | A7105_1E_ADC | 0xC3 | A envoyer, valeur recommandée |
+| 10 | Write Reg | A7105_1F_CODE_I | 0x07 | (Handset : idem) Voir plus bas , A envoyer : valeur recommandée |
+| 11 | Write Reg | A7105_20_CODE_II | 0x17 | (Handset : idem) Voir plus bas , A envoyer : valeur recommandée |
+| - | Write Reg | A7105_21_CODE_III | 0x00 | Le whitening est désactivé. Don't care |
+| - | Write Reg | A7105_22_IF_CALIB_I | 0x00 | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_23_IF_CALIB_II | 0x00 | Read only ! |
+| - | Write Reg | A7105_24_VCO_CURCAL | 0x00 | Auto calibration de VCO current . Recommandé pas clair dans la doc.. Peut être 0x03 |
+| - | Write Reg | A7105_25_VCO_SBCAL_I | 0x00 | Voir le registre d'avant |
+| - | Write Reg | A7105_26_VCO_SBCAL_II | 0x3B | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_27_BATTERY_DET | 0x00 | Batterie detect désactivé |
+| - | Write Reg | A7105_28_TX_TEST | 0x17 | Valeur au Reset, ne pas renvoyer. TBG 7 , PAC 2 , TXCS 0 : Tx output 0.1dBm |
+| 12 | Write Reg | A7105_29_RX_DEM_TEST_I | 0x47 | (Handset : idem) En accord avec le data rate. DCM 0b10 - MLP 0b00 (Shall be !) - SLF 0b111 (Shall be !) |
+| - | Write Reg | A7105_2A_RX_DEM_TEST_II | 0x80 | Valeur au Reset, ne pas renvoyer et recommandé dans la doc |
+| - | Write Reg | A7105_2B_CPC | 0x03 | Recommandé |
+| - | Write Reg | A7105_2C_XTAL_TEST | 0x01 | Recommandé |
+| - | Write Reg | A7105_2D_PLL_TEST | 0x45 | Recommandé |
+| - | Write Reg | A7105_2E_VCO_TEST_I | 0x18 | Recommandé |
+| - | Write Reg | A7105_2F_VCO_TEST_II | 0x00 | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_30_IFAT | 0x01 | Recommandé |
+| - | Write Reg | A7105_31_RSCALE | 0x0F | Valeur au Reset, ne pas renvoyer |
+| - | Write Reg | A7105_32_FILTER_TEST | - | Valeur au Reset, ne pas renvoyer |
 
-###  1F CODE_I
+### 0x01 MODE_CONTROL
+
+| Name | R/W | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mode Control I | W | DDPC | ARSSI | AIF | CD | WWSE | FMT | FMS | ADCM |
+| Reset   | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Bradwii | - | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| Handset | - | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
+
+DDPC (Direct mode data pin control) 1 : In Direct mode, If DDPC=1, MCU delivers / receives raw data of packet via SDIO
+pin instead of GIO1 or GIO2 pin.
+[0]: Disable. [1]: Enable.
+
+AIF (Auto IF Offset) 1 : RF LO frequency will auto offset one IF frequency while entering RX mode.
+[0]: Disable. [1]: Enable.
+
+FMS 1 : Direct/FIFO mode select.
+[0]: Direct mode. [1]: FIFO mode.
+
+ADCM Bradwii 1 , handset 0 : ADC measurement enable (Auto clear when done).
+[0]: Disable measurement or measurement finished. [1]: Enable measurement.
+
+### 0x04 FIFOII
+
+| Name | R/W | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| FIFO II | W | FPM1 | FPM0 | PSA5 | PSA4 | PSA3 | PSA2 | PSA1 | PSA0 |
+| Reset   | - | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Handset | - | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Bradwii laisse la valeur par défaut.
+
+La taille de la FiFo est de 16 octets. Dans la documentation, nous devrions initialiser les registres de la façon suivante :
+
+|TX | RX | Control Registers | | |
+| --- | --- | --- | --- | --- |
+|FIFO Length (byte) | FIFO Length (byte) | FEP[7:0] (03h) | PSA [5:0] (04h) | FPM [1:0] (04h) |
+|1 | 1 | 0x00 | 0 | 0 |
+|8 | 8 | 0x07 | 0 | 0 |
+|16 | 16 | 0x0F | 0 | 0 |
+|32 | 32 | 0x1F | 0 | 0 |
+|64 | 64 | 0x3F | 0 | 0 |
+
+Donc pour des trames de 16 octets : FEP : 0x0F , PSA : 0 , FPM : 0. Par défaut FPM est à 0x01.
+
+La valeur envoyée par Handset ne doit servir que dans le cas d'une utilisation "FIFO Extension".
+
+Il me semble qu'on devrait envoyer 0x00.
+
+### 0x0A CK0_PIN
+
+La pin CKO du chip est branchée sur la pin 11 du MINI54.
+
+| Name | R/W | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CKO Pin Control | W | ECKOE | CKOS3 | CKOS2 | CKOS1 | CKOS0 | CKOI | CKOE | SCKI |
+| Reset   | - | 1 | 0 | 1 | 1 | 1 | 0 | 1 | 0 |
+| Handset | - | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+ECKOE: External Clock Output Enable for CKOS [3:0]= [0100] ~ [0111].
+[0]: Disable. [1]: Enable.
+
+### 0x0D CLOCK
+
+| Name | R/W | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Clock | R/W | GRC3 | GRC2 | GRC1 | GRC0 | CSC1 | CSC0 | CGS | XS |
+| Reset | - | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 |
+| Bradwii | - | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
+
+Ça revient au même que le reset !
+
+###  0x1F CODE_I
 
 | Name | R/W | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Code I | W | -- | MCS | WHTS | FECS | CRCS | IDL | PML1 | PML0 |
-| Reset   | -- | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
-| Bradwii |  0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
+| Reset   | -- | -- | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
+| Bradwii | -- |  0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 
 CRCS -- > 1 
 CRC select.
@@ -77,13 +191,13 @@ IDL --> 0 :
 ID code length select. Recommend IDL= [1].
 [0]: 2 bytes. [1]: 4 bytes.
 
-###  20 CODE_II
+###  0x20 CODE_II
 
 | Name | R/W | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Code II | W | -- | DCL2 | DCL1 | DCL0 | ETH1 | ETH0 | PMD1 | PMD0 |
-| Reset | --  | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
-| Bradwii | 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 |
+| Reset | -- | --  | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| Bradwii | -- | 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 |
 
 DCL --> 0b001 :
 Demodulator DC estimation average mode. Recommend DCL[2:0] = [001]
