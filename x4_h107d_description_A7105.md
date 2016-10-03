@@ -69,7 +69,7 @@ Dans le reverse de Jim'Ung , le chip renvoi tous les registres mêmes ceux non m
 | - | Write Reg | A7105_0F_PLL_I | 0x50 | Handset : Sélection d'un channel... |
 | - | Write Reg | A7105_10_PLL_II | 0x9E | Valeur au Reset, ne pas renvoyer |
 | - | Write Reg | A7105_11_PLL_III | 0x4B | Valeur au Reset, ne pas renvoyer  |
-| - | Write Reg | A7105_12_PLL_IV | 0x00 |  |
+| - | Write Reg | A7105_12_PLL_IV | 0x00 | Valeur au Reset, ne pas renvoyer |
 | - | Write Reg | A7105_13_PLL_V | 0x00 | Bizarre, valeur recommandée : 0x02 (page 21) |
 | - | Write Reg | A7105_14_TX_I | 0x16 | Valeur au Reset, ne pas renvoyer |
 | 6 | Write Reg | A7105_15_TX_II | 0x2b | PDV : 0b01 (Shall be !) - FD 0x0b 32MHz -> Fdev 186kHz (Handset : idem) |
@@ -233,20 +233,24 @@ Le step 2 est déjà fait. Lors de l'initialisation, le registre A7105_22_IF_CAL
 Il faut normallement lire le registre FBC pour savoir quand c'est terminé.
 
 Dans le code de la télécommande, ils ont les étapes suivantes :
+
 | Index | Commande | registre | data | commentaire |
 | --- | --- | --- | --- | --- |
 | 6 | Read Reg | A7105_02_CALC | NA | Vérification de FBC |
 | 7 | Read Reg | A7105_22_IF_CALIB_I | NA | Etat de FBFC |
 
 Je ne comprend pas pouquoi ils ajoutent les deux étapes suivantes :
+
 | Index | Commande | registre | data | commentaire |
 | --- | --- | --- | --- | --- |
 | 8 | Write Reg | A7105_22_IF_CALIB_I | 0x13 | Ils passent la calibration en manuelle. |
 | 9 | Write Reg | A7105_23_IF_CALIB_II | 0x3B | Et définissent la nouvelle valeur de déviation |
 
 
-Le reste des trames envoyés dans le code de bradwii n'est aps vraiment comprehensible...
+Le reste des trames envoyés dans le code de bradwii n'est pas vraiment comprehensible...
 
+| Index | Commande | registre | data | commentaire |
+| --- | --- | --- | --- | --- |
 | 15 | Write Reg | A7105_0F_PLL_I | 0x00 |  |
 | 16 | Write Reg | A7105_02_CALC | 0x02 |  |
 | 17 | Write Reg | A7105_0F_PLL_I | 0xA0 |  |
