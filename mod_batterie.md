@@ -9,6 +9,8 @@ L'emplacement permet de monter une batterie avec les dimensions maximales suivan
   * Largeur : 3cm
   * Profondeur : 2cm
 
+Modification vraiment utile !
+  
 ## Materiel ##
  * Un fer a souder
  * Un peu d'étain

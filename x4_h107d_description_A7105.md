@@ -318,7 +318,7 @@ Alors que cette procédure permet de réaliser une pseudo calibration manuelle.
 
 # Binding 
 
-Pour cette partie, j'utilise uniquement le code de Bradwii. Et la spec fournit par Jim'Hung .
+Pour cette partie, j'utilise le code de Bradwii, et la spec fournit par Jim'Hung .
 
 En résumé la procédure est la suivante :
 
@@ -354,14 +354,18 @@ Format des trames :
     <td>15</td>
   </tr>
   <tr>
+    <td>Signification</td>
     <td>Handshake State. Discovery Packets start at \x01</td>
-    <td>The selected channel ID</td>
+    <td>Selected channel ID</td>
     <td colspan="4">Random 4-byte session ID</td>
     <td colspan="9">NULL - unused</td>
     <td>CHECKSUM</td>
   </tr>
 </table>
 
+Schéma du handshake 1 :
+
+![H107 Handshake 1](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/A7105_Handshake_1 "H107 Handshake 1")
 
     * While 1 
         * Strobe STAND_BY
