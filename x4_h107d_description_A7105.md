@@ -25,6 +25,10 @@ http://www.rcgroups.com/forums/showthread.php?t=1773853
 Un échnage de trames (provient du thread http://www.deviationtx.com/forum/protocol-development/1848-new-hubsan-upgraded-version-on-the-way#12552 ) :
 http://www.deviationtx.com/media/kunena/attachments/1240/dump.txt
 
+Un extrait de communication (extrait depuis le lien https://github.com/alvarop/protox/blob/master/control.md#flips ) :
+
+https://raw.githubusercontent.com/alvarop/protox/master/processeddata/quad-start-to-expertmode2.decoded.txt
+
 # Initialisation
 
 On commence par reseter le chip et lui envoyer un numéro d'identification.
@@ -36,7 +40,7 @@ Ils donnent ensuite les procédure pour chacune des commandes a réaliser.
 | Index | Commande | registre | data | commentaire |
 | --- | --- | --- | --- | --- |
 | 0 | Write Reg | A7105_00_MODE | 0x00 | Reset du chip |
-| 1 | Write Reg | A7105_06_ID_DATA | 0x5H 0xHH 0xHH 0xHH | Id du A7105 (doit commencer par un A ou 5 selon la doc). Dans Bradwii X4 : 0x55201041 |
+| 1 | Write Reg | A7105_06_ID_DATA | 0x5H 0xHH 0xHH 0xHH | Id du A7105 (doit commencer par un A ou 5 selon la doc). Dans Bradwii X4 (Idem télécommande) : 0x55201041 |
 
 ## Initialisation des registres 
 
@@ -517,43 +521,65 @@ Echange de paquet entre le quad et la télécommande : 19 paquets en tout
 
 on active le CRC
 
-# Flight controll data
+# Changement de fréquence (0x40)
+
+(Parametres d'acqusition dans openbench : 5MHz, delay 30000)
+
+Deux trames sont envoyées à 7ms d'écart.
+
+ * Octet 0 : Toujours 0x40 
+ * Octet 1 : MSB de la fréquence
+ * Octet 2 : LSB de la fréquence
+ * Les autres sont les même que pour le fligh controll data
+ 
+| Octet | Fréquence | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| exemple | 5745 | 0x40 | 0x16 | 0x71 | 0x78 | 0x80 | 0x00 | 0x80 | 0x00 | 0x7f | 0x0e | 0x19 | 0x00 | 0x3f | 0x00 | 0x2f | 0xad |
+| exemple | 5750 | 0x40 | 0x16 | 0x76 | 0x78 | 0x80 | 0x00 | 0x80 | 0x00 | 0x7f | 0x0e | 0x19 | 0x00 | 0x3f | 0x00 | 0x2f | 0xa8 |
+| exemple | 5825 | 0x40 | 0x16 | 0xc1 | 0x78 | 0x80 | 0x00 | 0x80 | 0x00 | 0x7f | 0x0e | 0x19 | 0x00 | 0x3f | 0x00 | 0x2f | 0x5d |
+| exemple | 5840 | 0x40 | 0x16 | 0xd0 | 0x78 | 0x80 | 0x00 | 0x80 | 0x00 | 0x7f | 0x0e | 0x19 | 0x00 | 0x3f | 0x00 | 0x2f | 0x4e |
+
+# Flight controll data (0x20)
+
+Avant de faire quoi que ce soit, le H107 attend un certain nombre de commande avec les gaz à 0.
 
 Pour le H107 :
 
-<table>
-  <tr>
-    <td>Octet</td>
-    <td>1</td>
-    <td>2</td>
-    <td>3</td>
-    <td>4</td>
-    <td>5</td>
-    <td>6</td>
-    <td>7</td>
-    <td>8</td>
-    <td>9</td>
-    <td>10</td>
-    <td>11</td>
-    <td>12</td>
-    <td>13</td>
-    <td>14</td>
-    <td>15</td>
-  </tr>
-  <tr>
-    <td>Signification</td>
-    <td>Always set to \x20 for flight control packets.</td>
-    <td>NULL</td>
-    <td>Throttle</td>
-    <td>NULL</td>
-    <td>Yaw</td>
-    <td>NULL</td>
-    <td>Pitch</td>
-    <td>NULL</td>
-    <td>Roll</td>
-    <td>Additional Control Flags</td>
-    <td>Always set to \x19 in testing</td>
-    <td colspan="4">NULL</td>
-    <td>CHECKSUM</td>
-  </tr>
-</table>
+| Octet | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Signification | 0x20 | NULL | Throttle |  NULL | Yaw |  NULL | Pitch | NULL | Roll | Additional Control Flags | 0x19 | NULL | ???? | NULL | ???? | CRC |
+| Exemple       | 0x20 | 0x00 | 0x00     | 0x00  | 0x80 | 0x00 | 0x80  | 0x00 | 0x7f | 0x0e                     | 0x19 | 0x00 | 0x3f | 0x00 | 0x2f | 0xcc |
+
+
+Additional control flag :
+
+A priori, il faut attendre une centaine de commande envoyées evant de pouvoir changer quelque chose :
+
+http://www.deviationtx.com/forum/protocol-development/1848-new-hubsan-upgraded-version-on-the-way#12564
+
+
+ * Bit 3 : Flip On (1) , Flip Off (0)
+ * Bit 5 : Led ON (1) , Led OFF (0)
+ 
+ Signification des bits 12 et 14 
+0x3f | 0x00 | 0x2f
+0x3f | 0x00 | 0x30
+0x3f | 0x00 | 0x2f 5725
+
+# registres reçu par la télécommande 
+
+Le drone envoi deux types de réponses :
+ * Une commence par 0xe1 
+ * L'autre par 0xe0
+ 
+Dans les deux cas l'octet 13 représente la tension de la batterie du drone.
+
+| Octet | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Trame 1         | 0xe1 | 0x00 | ???? | 0xff | ???? | 0x00 | ???? | 0x00         | ???? | 0xff         | ???? | ???? | ???? | Batterie Voltage | 0x00 | CRC |
+| Trame 1 exemple | 0xe1 | 0x00 | 0x0a | 0xff | 0xf2 | 0x00 | 0x09 | 0x00         | 0x14 | 0xff         | 0xe6 | 0x03 | 0xf9 | 0x1f             | 0x00 | 0x07 |
+| Trame 2         | 0xe0 | 0x00 | ???? | 0xff | ???? | 0xff | ???? | 0x00 ou 0xff | ???? | 0x00 ou 0xff | ???? | ???? | ???? | Batterie Voltage | 0x00 | CRC |
+| Trame 2 example | 0xe0 | 0x00 | 0x0b | 0xff | 0xf2 | 0xff | 0xe6 | 0xff         | 0xff | 0xff         | 0xff | 0x00 | 0x00 | 0x29             | 0x00 | 0x1a |
+| Trame 2 example | 0xe0 | 0x00 | 0x0b | 0xff | 0xf2 | 0xff | 0xe6 | 0x00         | 0x04 | 0x00         | 0x00 | 0x00 | 0x00 | 0x29             | 0x00 | 0x12 |
+
+
