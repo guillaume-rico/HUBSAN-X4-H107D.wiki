@@ -533,7 +533,7 @@ Handset trame  :
   </tr>
   <tr>
     <td>Signification</td>
-    <td>\x09</td>
+    <td>0x09</td>
     <td>Selected channel ID</td>
     <td>Incrementing binding state (starting at \x00)</td>
     <td colspan="3">Last 3 bytes of Random Session ID.</td>
@@ -568,11 +568,11 @@ Quadcopter trame :
   </tr>
   <tr>
     <td>Signification</td>
-    <td>\x0A</td>
+    <td>0x0A</td>
     <td>Incrementing binding state (starting at \x01).</td>
     <td colspan="4">Random 4-byte session ID</td>
-    <td>Always \x03 in testing Jim'Hung</td>
-    <td>Always \x07 in testing Jim'Hung</td>
+    <td>0x03</td>
+    <td>0x07</td>
     <td colspan="7">NULL - unused</td>
     <td>CHECKSUM</td>
   </tr>
