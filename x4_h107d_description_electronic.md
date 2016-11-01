@@ -111,6 +111,10 @@ Datasheet : https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse
 
 ![H107D MPU-6050](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/eln_MPU-6050.png "H107D MPU-6050")
 
+Positionnement des axes
+
+![H107D MPU-6050 Axes](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/description-X4/MPU_6050_axis.png "H107D MPU-6050 Axes")
+
 # Moteurs 
 
 Datasheet MOSFET (Pas forcement exactement le même...) : https://github.com/guillaume-rico/HUBSAN-X4-H107D/raw/master/reverse/MOSFET_122T.pdf

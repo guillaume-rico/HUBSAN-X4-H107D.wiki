@@ -5,7 +5,7 @@ L'objectif est de remplacer l'antenne de recpetion de la vidéo par une antenne 
 
 ette modification permet d'utiliser des antennes extérieurs :
 
-!Télécommande avec antenne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/avec_antenne.jpg "Télécommande avec antenne")
+![Télécommande avec antenne](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-antenne-TX/avec_antenne.jpg "Télécommande avec antenne")
 
 ## Materiel ##
  * Un cable coaxial avec un connecteur RP-SMA

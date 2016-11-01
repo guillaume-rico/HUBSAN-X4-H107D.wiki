@@ -578,7 +578,7 @@ Quadcopter trame :
     <td colspan="4">Random 4-byte session ID</td>
     <td>0x03</td>
     <td>0x07</td>
-    <td colspan="7">NULL - unused</td>
+    <td colspan="6">NULL - unused</td>
     <td>CHECKSUM</td>
   </tr>
 </table>
@@ -641,6 +641,8 @@ http://www.deviationtx.com/forum/protocol-development/1848-new-hubsan-upgraded-v
 Le drone envoi deux types de réponses :
  * Une commence par 0xe1 
  * L'autre par 0xe0
+ 
+Les trames sont envoyées toute les 2 millisecondes.
  
 Dans les deux cas l'octet 13 représente la tension de la batterie du drone.
 
