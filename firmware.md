@@ -12,6 +12,12 @@ Pour flasher le firmware, il vous faut :
    * API for Cortex-M-device : http://www2.keil.com/mdk5/legacy/
  * Flashtool : https://github.com/veloeb/SWD-Hacking/archive/master.zip
 
+# Installation driver
+
+Pour le ST Link V2 , il est nécéssaire d'installer des driver sur votre PC.
+
+Ils sont disponible ici :http://www.st.com/en/embedded-software/stsw-link009.html
+ 
 # Procédure Effacement
 
 Procédure : https://github.com/hackocopter/JD385_Documentation/tree/master/Quad%20Firmware%20Flashing 
@@ -62,7 +68,7 @@ Des erreurs s'affichent, mais ça ne semble pas très grave... :
 
 # Chargement du nouveau firmware 
 
-
+Ourvir le projet dans keil. Compiler (F7).
 
 
 

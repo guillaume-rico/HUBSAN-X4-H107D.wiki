@@ -1,13 +1,15 @@
 [Introduction](Home)
 
-1. Modifications
+1. [Firmware](firmware)
+
+2. Modifications
    * Télécommande
         * [Ajout d'une batterie](mod_batterie)
         * [Ajout d'une antenne](mod_antenne_tx)
     * Drone
         * [Changement emplacement de l'antenne](mod_antenne_rx)
         * [Changement de la lentille](mod_lens)
-2. Drone
+3. Drone
   * X4 H107D
     * [Description du H107D](x4_h107d_description)
         * [Analyse détaillée de la carte](x4_h107d_description_electronic)
