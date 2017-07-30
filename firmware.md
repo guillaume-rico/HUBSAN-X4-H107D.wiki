@@ -68,7 +68,13 @@ Des erreurs s'affichent, mais ça ne semble pas très grave... :
 
 # Chargement du nouveau firmware 
 
-Ourvir le projet dans keil. Compiler (F7).
+Ourvir le projet dans keil.
 
+Recompiler le projet :
 
+![](img/firm_1.png)
+
+Connecter votre H107D avec le ST-LINK puis cliquer sur "Load" :
+
+![](img/firm_2.png)
 

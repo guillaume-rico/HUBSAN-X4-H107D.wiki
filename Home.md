@@ -3,6 +3,9 @@ Bienvenue sur le Wiki du projet Hubsan X4 107D FPV.
 
 Vous retrouverez dans ce WiKi différentes informations concernenant ce quad-toy.
 
+# [Changement du firmware](firmware)
+
+
 # Modification
 
   * Télécommande
