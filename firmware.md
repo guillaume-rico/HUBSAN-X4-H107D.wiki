@@ -1,6 +1,12 @@
 
 # Firmware
 
+Attention, le firmware actuelle ne fournit aucune amélioration par rapport au firmware d'origine.
+
+De plus, les flips ne sont plus gérés.
+
+# Pré requis
+
 http://www.rcgroups.com/forums/showthread.php?t=2278850
 
 Pour flasher le firmware, il vous faut :
@@ -72,9 +78,9 @@ Ourvir le projet dans keil.
 
 Recompiler le projet :
 
-![](img/firm_1.png)
+![](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/firm_1.png)
 
 Connecter votre H107D avec le ST-LINK puis cliquer sur "Load" :
 
-![](img/firm_2.png)
+![](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/firm_2.png)
 
