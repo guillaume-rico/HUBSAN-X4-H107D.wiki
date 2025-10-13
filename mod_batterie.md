@@ -11,7 +11,7 @@ L'emplacement permet de monter une batterie avec les dimensions maximales suivan
 
 Modification vraiment utile !
   
-## Materiel ##
+## Matériel ##
  * Un fer a souder
  * Un peu d'étain
  * Une pince coupante
@@ -58,11 +58,11 @@ Pour que la batterie puisse entrer dnas son emplacement, il faut retirer les deu
 
 ![alt text](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/11_ergot_2.jpg "Ouverture télécommande")
 
-Sur la bartie droite, ouvrir à l'aide d'une pince coupant pour faire passer les câbles :
+Sur la partie droite, ouvrir à l'aide d'une pince coupant pour faire passer les câbles :
 
 ![Passage câble](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/12_cable.jpg "Passage câble")
 
-Une fois la baetterie montée :
+Une fois la batterie montée :
 
 ![Batterie montée](https://raw.githubusercontent.com/wiki/guillaume-rico/HUBSAN-X4-H107D/img/mod-batterie/13_integré.jpg "Batterie montée")
 
